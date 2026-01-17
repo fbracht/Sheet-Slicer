@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprite Sheet Slicer</title>
+    <meta name="description" content="Upload and slice sprite sheets into individual frames with ease">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <h1>Sprite Sheet Slicer</h1>
+            </div>
+            <p class="tagline">Upload, Slice, Download, Game on!</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 16V8M12 8L9 11M12 8L15 11" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M3 15V16C3 18.2091 4.79086 20 7 20H17C19.2091 20 21 18.2091 21 16V15"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <p class="upload-text">Drop your sprite sheet here</p>
+                    <p class="upload-subtext">or click to browse</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section hidden" id="previewSection">
+                <div class="preview-header">
+                    <h2>Preview</h2>
+                    <button class="btn-text" id="changeImageBtn">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+                            <path d="M4 4L20 20M4 20L20 4" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        Change Image
+                    </button>
+                </div>
+                <div class="preview-container">
+                    <div class="preview-wrapper" id="previewWrapper">
+                        <img id="previewImage" alt="Sprite sheet preview">
+                        <div class="grid-overlay" id="gridOverlay"></div>
+                    </div>
+                    <p class="image-info" id="imageInfo"></p>
+                </div>
+            </section>
+
+            <!-- Controls Section -->
+            <section class="controls-section hidden" id="controlsSection">
+                <div class="controls-card">
+                    <h3>Grid Configuration</h3>
+                    <div class="input-group">
+                        <div class="input-field">
+                            <label for="columnsInput">Columns</label>
+                            <div class="number-input">
+                                <button class="num-btn" data-action="decrease" data-target="columnsInput">−</button>
+                                <input type="number" id="columnsInput" value="2" min="1" max="100">
+                                <button class="num-btn" data-action="increase" data-target="columnsInput">+</button>
+                            </div>
+                        </div>
+                        <div class="input-divider">×</div>
+                        <div class="input-field">
+                            <label for="rowsInput">Rows</label>
+                            <div class="number-input">
+                                <button class="num-btn" data-action="decrease" data-target="rowsInput">−</button>
+                                <input type="number" id="rowsInput" value="2" min="1" max="100">
+                                <button class="num-btn" data-action="increase" data-target="rowsInput">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slice-info" id="sliceInfo">
+                        <span class="slice-count">4 slices</span>
+                        <span class="slice-size" id="sliceSize"></span>
+                    </div>
+                    <button class="btn-primary" id="sliceBtn">
+                        <span class="btn-text-content">Slice in 2×2</span>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Processing Overlay -->
+            <div class="processing-overlay hidden" id="processingOverlay">
+                <div class="processing-content">
+                    <div class="spinner"></div>
+                    <p>Slicing your sprite sheet...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer"></footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
